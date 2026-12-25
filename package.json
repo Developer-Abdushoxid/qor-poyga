@@ -1,0 +1,21 @@
+{
+  "name": "qor-poyga",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qor shahar poygasi - do'stlar bilan onlayn 3D chana poygasi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

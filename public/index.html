@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qor shahar poygasi</title>
+<meta name="description" content="Do'stlaringiz bilan onlayn 3D chana poygasi: xona oching, ID yuboring va birga poyga qiling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load">Qor shahar yuklanmoqda…</div>
+<canvas id="lines"></canvas>
+
+<div class="hud" id="pos">1<small>/4</small></div>
+<div class="hud" id="time">0:00.0</div>
+<div class="hud" id="spd">0<small>km/soat</small></div>
+<div class="hud" id="coinsH"><span class="coin"></span><span id="coinsV">0</span></div>
+<div class="hud" id="bar"><span id="flag"></span></div>
+<div class="hud" id="big">GO!</div>
+<div class="hud" id="pops"></div>
+<div class="hud" id="pw"></div>
+<div class="hud" id="hint"></div>
+<div class="hud" id="pull"><i id="pullf"></i></div>
+<div class="hud" id="dmg">
+  <svg viewBox="0 0 60 100" aria-hidden="true"><g fill="#fff" stroke="#1b2333" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="30" cy="13" r="11"/><rect x="26" y="25" width="8" height="34" rx="3"/>
+    <path d="M18 32h24M17 39h26M18 46h24" fill="none" stroke="#fff" stroke-width="5"/><path d="M18 32h24M17 39h26M18 46h24" fill="none"/>
+    <path d="M26 30 12 52M34 30l14 22M27 58l-7 36M33 58l7 36" fill="none" stroke="#fff" stroke-width="6"/><path d="M26 30 12 52M34 30l14 22M27 58l-7 36M33 58l7 36" fill="none"/>
+    <circle cx="26" cy="12" r="2.6" fill="#1b2333" stroke="none"/><circle cx="34" cy="12" r="2.6" fill="#1b2333" stroke="none"/></g></svg>
+  <span id="dmgv">0%</span>
+</div>
+<button id="mute" aria-label="Ovozni o'chirish"></button>
+<button class="tbtn" id="brakeB" tabindex="-1">Sekin</button>
+<button class="tbtn" id="jumpB" tabindex="-1">Sakrash</button>
+
+<div class="panel" id="menu">
+  <div class="card">
+    <div class="top"><h1>Qor shahar <span>poygasi</span></h1><span class="wallet"><span class="coin"></span><span id="walletM">0</span></span></div>
+    <div class="lvls" id="lvls"></div>
+    <button class="btn gold" id="openOnline">Do'st bilan o'ynash</button>
+    <button class="btn" id="play">Yakka o'ynash</button>
+    <div class="row">
+      <button class="btn alt" id="openShop">Do'kon</button>
+      <button class="btn alt" id="openDaily">Sovg'a</button>
+      <button class="btn alt" id="openBoard">Rekordlar</button>
+    </div>
+    <ul class="keys">
+      <li><kbd>←</kbd> <kbd>→</kbd> yoki <kbd>A</kbd> <kbd>D</kbd> — burilish (telefonda barmoqni suring)</li>
+      <li><kbd>Probel</kbd> yoki ekranni bosib turing — rogatkani tortish</li>
+      <li>Poygada <kbd>Probel</kbd> <kbd>↑</kbd> <kbd>W</kbd> — sakrash, <kbd>↓</kbd> <kbd>S</kbd> — sekinlash (telefonda tugmalar bor)</li>
+      <li>Tangalar va qizil sovg'a qutilarini yig'ing, ko'k strelkalar — turbo</li>
+      <li>Mashinalarga urilmang: ba'zilari harakatlanadi! Qalqon bir marta asraydi</li>
+    </ul>
+  </div>
+</div>
+
+<div class="panel side hide" id="shop">
+  <div class="card">
+    <div class="top"><h2>Do'kon</h2><span class="wallet"><span class="coin"></span><span id="walletS">0</span></span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="items" id="items"></div>
+    <button class="btn alt" id="closeShop" style="margin:12px 0 0">Orqaga</button>
+  </div>
+</div>
+
+<div class="panel side hide" id="boardP">
+  <div class="card">
+    <h2>Rekordlar</h2>
+    <p>Har bosqichdagi eng tez g'alabangiz.</p>
+    <div class="tabs" role="tablist" id="btabs"></div>
+    <ol class="board" id="blist"></ol>
+    <button class="btn alt" id="closeBoard" style="margin:12px 0 0">Orqaga</button>
+  </div>
+</div>
+
+<div class="panel hide" id="chestP">
+  <div class="card" style="text-align:center">
+    <h2 id="chestT">Sovg'a sandig'i</h2>
+    <div class="chest" id="chest"><div class="bx"></div><div class="lid"></div><div class="lk"></div></div>
+    <div id="prize"></div>
+    <button class="btn gold" id="openChest">Ochish</button>
+    <button class="btn alt hide" id="closeChest">Davom etish</button>
+  </div>
+</div>
+
+<div class="panel hide" id="online">
+  <div class="card">
+    <h2>Do'st bilan o'ynash</h2>
+    <label class="fld" for="nick">Ismingiz</label>
+    <input class="inp" id="nick" maxlength="14" autocomplete="nickname" placeholder="Masalan: Ali">
+    <button class="btn" id="mkRoom">Xona ochish</button>
+    <label class="fld" for="codeI">Yoki do'stingiz bergan ID</label>
+    <form class="join" id="joinF">
+      <input class="inp code" id="codeI" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P2">
+      <button class="btn alt" id="joinB">Kirish</button>
+    </form>
+    <p class="msg" id="onMsg" role="status"></p>
+    <button class="btn alt" id="closeOnline">Orqaga</button>
+  </div>
+</div>
+
+<div class="panel hide" id="lobby">
+  <div class="card">
+    <p class="cap">Xona ID</p>
+    <div class="idrow"><b id="roomId">----</b><button class="btn alt" id="copyL">Linkni nusxalash</button></div>
+    <ul class="pls" id="pls"></ul>
+    <div class="lvls" id="olvls"></div>
+    <label class="chk"><input type="checkbox" id="botsC"> Bo'sh joylarga botlar qo'shilsin</label>
+    <button class="btn" id="goB">Boshlash</button>
+    <p class="msg" id="lbMsg" role="status"></p>
+    <button class="btn alt" id="leaveB">Xonadan chiqish</button>
+  </div>
+</div>
+
+<div class="panel hide" id="ores">
+  <div class="card">
+    <h2 id="ort"></h2>
+    <ol class="board" id="olist"></ol>
+    <ul class="rew" id="orew"></ul>
+    <button class="btn" id="toLobby">Xonaga qaytish</button>
+  </div>
+</div>
+
+<div class="hud" id="netMsg" role="status"></div>
+<button class="hide" id="quitB">Chiqish</button>
+
+<div class="panel hide" id="res">
+  <div class="card">
+    <h2 id="rt">1-o'rin!</h2>
+    <p id="rp"></p>
+    <div class="stats" id="rs"></div>
+    <ul class="rew" id="rew"></ul>
+    <button class="btn gold hide" id="resChest">Sandiqni ochish</button>
+    <button class="btn" id="again">Yana bir bor</button>
+    <button class="btn alt hide" id="next">Keyingi bosqich</button>
+    <button class="btn alt" id="tomenu">Menyu</button>
+  </div>
+</div>
+
+<script src="/vendor/three.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
