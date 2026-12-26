@@ -39,6 +39,7 @@
   <div class="card">
     <div class="top"><h1>Qor shahar <span>poygasi</span></h1><span class="wallet"><span class="coin"></span><span id="walletM">0</span></span></div>
     <div class="lvls" id="lvls"></div>
+    <div class="dists" id="dists" role="group" aria-label="Masofa"></div>
     <button class="btn gold" id="openOnline">Do'st bilan o'ynash</button>
     <button class="btn" id="play">Yakka o'ynash</button>
     <div class="row">
@@ -68,7 +69,7 @@
 <div class="panel side hide" id="boardP">
   <div class="card">
     <h2>Rekordlar</h2>
-    <p>Har bosqichdagi eng tez g'alabangiz.</p>
+    <p>Har masofadagi eng tez g'alabangiz.</p>
     <div class="tabs" role="tablist" id="btabs"></div>
     <ol class="board" id="blist"></ol>
     <button class="btn alt" id="closeBoard" style="margin:12px 0 0">Orqaga</button>
@@ -107,6 +108,7 @@
     <div class="idrow"><b id="roomId">----</b><button class="btn alt" id="copyL">Linkni nusxalash</button></div>
     <ul class="pls" id="pls"></ul>
     <div class="lvls" id="olvls"></div>
+    <div class="dists" id="odists" role="group" aria-label="Masofa"></div>
     <label class="chk"><input type="checkbox" id="botsC"> Bo'sh joylarga botlar qo'shilsin</label>
     <button class="btn" id="goB">Boshlash</button>
     <p class="msg" id="lbMsg" role="status"></p>
@@ -141,6 +143,7 @@
 
 <script src="/vendor/three.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
+<script src="road.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

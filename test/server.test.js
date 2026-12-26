@@ -30,10 +30,13 @@ test('poyga: tayyor, start, holat uzatish, begona holat rad etiladi, natija', as
   b.emit('ready', true); await wait(50);
   b.emit('settings', { level: 2 }); await wait(50);
   assert.equal(rooms.get(ra.room.code).level, 0, "faqat xona egasi sozlaydi");
+  a.emit('settings', { km: 3 }); a.emit('settings', { km: 9 }); await wait(50);
+  assert.equal(rooms.get(ra.room.code).km, 3, "noto'g'ri masofa qabul qilinmaydi");
   const goA = next(a, 'go'), goB = next(b, 'go');
   assert.ok((await ask(a, 'start')).ok);
   const go = await goA; assert.deepEqual(go, await goB);
   assert.equal(go.grid.length, 4);
+  assert.equal(go.km, 3);
   assert.equal(go.grid.filter(g => g.bot).length, 2);
   const st = next(b, 'st');
   a.emit('st', { t: 1, r: [[0, 5, 0, 0, 0, 0, 10, 0], [1, 999, 0, 0, 0, 0, 10, 0], [2, 7, 0, 0, 0, 0, 10, 0]] });
@@ -62,4 +65,16 @@ test('uzilgan odam qaytadi, xona egasi almashadi, bo\'sh xona o\'chadi', async (
   assert.equal(back.id, ra.id);
   a2.emit('leave'); b.emit('leave'); await wait(80);
   assert.equal(rooms.has(ra.room.code), false);
+});
+
+test("yo'l: uzunligi to'g'ri, har safar bir xil, burilishlar me'yorda", () => {
+  const Road = require('../public/road.js');
+  for (let l = 0; l < 3; l++) for (const km of Road.KMS) {
+    const a = Road.make(l, km), b = Road.make(l, km);
+    assert.equal(a.L, km * 1000);
+    for (let s = -50; s < a.L + 100; s += 7) {
+      assert.equal(a.x(s, 3), b.x(s, 3));
+      assert.ok(Math.abs(a.th(s)) < 1.3 && Math.abs(a.kap(s)) < 1 / 65, `${l}-${km} s=${s}`);
+    }
+  }
 });

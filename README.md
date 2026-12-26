@@ -24,6 +24,7 @@ Bir xonada 4 kishigacha. Bo'sh joylarga botlar qo'shiladi.
 | Fayl | Vazifasi |
 |---|---|
 | `server.js` | Xonalar, ID, holatni uzatish, natijalar |
+| `public/road.js` | Yo'l generatori: hududlar, burilish, tunnel, ko'prik (1, 2, 3 km) |
 | `public/game.js` | O'yin; "onlayn poyga" bo'limi server bilan gaplashadi |
 | `public/index.html`, `public/style.css` | Sahifa va ko'rinish |
 | `test/server.test.js` | Server testlari (`npm test`) |

@@ -130,3 +130,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 #netMsg:empty{display:none}
 #quitB{position:fixed;top:14px;right:68px;height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(15,28,51,.45);color:#fff;font:800 14px Nunito,sans-serif;cursor:pointer;z-index:4}
 @media(max-width:600px){#time{top:62px;font-size:22px}#netMsg{top:96px}}
+.dists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ds{min-height:46px;border:3px solid #dbe6f5;border-radius:14px;background:#f4f8fe;color:var(--ink);font:400 20px 'Lilita One',sans-serif;cursor:pointer}
+.ds[aria-pressed=true]{border-color:var(--pink);background:#ffe8f1;color:#c21c62}
+.ds:disabled{cursor:not-allowed}.ds:disabled:not([aria-pressed=true]){opacity:.5}

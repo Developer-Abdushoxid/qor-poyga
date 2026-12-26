@@ -11,8 +11,8 @@ const MAX_ROOMS = 500;
 const LEVELS = 3;
 const COUNTDOWN_MS = 6000;      // "Boshlash" bosilgandan GO! gacha
 const REJOIN_MS = 20000;        // internet uzilsa, joy shuncha vaqt saqlanadi
-const AFTER_FIRST_MS = 60000;   // birinchi o'yinchi marraga yetgach, qolganlarga beriladigan vaqt
-const RACE_MAX_MS = 6 * 60000;
+const AFTER_FIRST_MS = 90000;   // birinchi o'yinchi marraga yetgach, qolganlarga beriladigan vaqt
+const RACE_MAX_MS = 8 * 60000;
 const MIN_TIME = 15;            // bundan tez natija haqiqiy emas (soniya)
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // O/0 va I/1 chalkashmasligi uchun yo'q
 const BOTS = ['Qizil bot', 'Yashil bot', 'Binafsha bot'];
@@ -43,7 +43,7 @@ function newCode() {
 
 function snapshot(room) {
   return {
-    code: room.code, state: room.state, level: room.level, bots: room.bots, host: room.host,
+    code: room.code, state: room.state, level: room.level, km: room.km, bots: room.bots, host: room.host,
     players: room.players.map(p => ({ id: p.id, name: p.name, ready: p.ready, on: !!p.socket, look: p.look })),
   };
 }
@@ -129,7 +129,7 @@ io.on('connection', socket => {
   socket.on('create', (msg, cb) => {
     if (ctx().room) removePlayer(ctx().room, ctx().player);
     if (rooms.size >= MAX_ROOMS) return reply(cb, { ok: false, error: "Server band. Birozdan keyin urinib ko'ring." });
-    const room = { code: newCode(), state: 'lobby', level: 0, bots: true, host: null, players: [], race: null };
+    const room = { code: newCode(), state: 'lobby', level: 0, km: 1, bots: true, host: null, players: [], race: null };
     rooms.set(room.code, room);
     enter(room, msg, cb);
   });
@@ -172,6 +172,7 @@ io.on('connection', socket => {
     const { room, player } = ctx();
     if (!room || room.host !== player.id || room.state !== 'lobby') return;
     if (Number.isInteger(msg?.level) && msg.level >= 0 && msg.level < LEVELS) room.level = msg.level;
+    if ([1, 2, 3].includes(msg?.km)) room.km = msg.km;
     if (typeof msg?.bots === 'boolean') room.bots = msg.bots;
     sendRoom(room);
   });
@@ -187,7 +188,7 @@ io.on('connection', socket => {
     room.race = { grid, startAt: Date.now() + COUNTDOWN_MS, timer: setTimeout(() => endRace(room), COUNTDOWN_MS + RACE_MAX_MS) };
     reply(cb, { ok: true });
     io.to(room.code).emit('go', {
-      startAt: room.race.startAt, level: room.level,
+      startAt: room.race.startAt, level: room.level, km: room.km,
       grid: grid.map(({ id, name, look, bot, n }) => ({ id, name, look, bot, n })),
     });
     sendRoom(room);
